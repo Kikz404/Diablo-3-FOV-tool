@@ -66,3 +66,7 @@ Keep `settings.ini` next to the exe.
 - The tool reads and writes Diablo III's memory. Use it at your own risk, and not on accounts you can't afford to lose.
 - Not affiliated with or endorsed by Blizzard Entertainment.
 - `camera.txt`, `log.txt`, `status.txt` and `D3Fov.exe` are created locally and are not part of the repository.
+
+## License
+
+[MIT](LICENSE)
