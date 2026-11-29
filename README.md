@@ -46,6 +46,21 @@ or through the tray icon menu (right-click, then "Reload settings").
 - `Enabled`: `true` or `false`.
 - `SetupAddress`: optional. Paste a zoom address found with Cheat Engine and the tool sets itself up from it.
 
+## Troubleshooting
+
+- **"can't open Diablo - run D3Fov as administrator"**: right-click `D3Fov.exe` and choose *Run as administrator*.
+  If Diablo itself runs as administrator, D3Fov must too.
+- **Nothing happens after F7**: Diablo must be the focused window and you must be in a game, not the menu.
+  Leave the mouse alone while the setup runs (about 30 seconds).
+- **The zoom stopped working after a game patch**: hold F7 for 2 seconds to redo the setup.
+- **Close or restart the tool**: right-click the tray icon. Running `Setup.bat` again also restarts it.
+- **Build failed**: `Setup.bat` shows `build.log`. It needs the .NET Framework 4 compiler (`csc.exe`) that ships with Windows.
+
+## Download without compiling
+
+Prebuilt `D3Fov.exe` files are attached to each [release](../../releases).
+Keep `settings.ini` next to the exe.
+
 ## Notes
 
 - The tool reads and writes Diablo III's memory. Use it at your own risk, and not on accounts you can't afford to lose.

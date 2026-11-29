@@ -1,0 +1,34 @@
+name: Build release
+
+# Push a tag like v1.0 to build D3Fov.exe and attach it to a GitHub release.
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile
+        shell: cmd
+        run: >
+          "%WINDIR%\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /optimize+ /target:winexe /platform:x64
+          /out:D3Fov.exe /r:System.Windows.Forms.dll /r:System.Drawing.dll D3Fov.cs
+      - name: Package
+        shell: pwsh
+        run: Compress-Archive -Path D3Fov.exe, settings.ini, README.md -DestinationPath D3Fov-windows.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: D3Fov-windows
+          path: D3Fov-windows.zip
+      - name: Publish release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: D3Fov-windows.zip
+          generate_release_notes: true
